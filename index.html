@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVDr. Tereza Jindrová – Veterinář & Veterinární chiropraktik</title>
+  <meta name="description" content="MVDr. Tereza Jindrová – veterinární péče a veterinární chiropraxe pro vaše zvířata." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #4a7c59;
+      --green-dark: #2f5240;
+      --green-light:#e8f2ec;
+      --cream:      #faf8f4;
+      --text:       #2c2c2c;
+      --muted:      #6b7280;
+      --border:     #dde8e1;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(74,124,89,0.12) 0%, transparent 70%),
+        var(--cream);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      padding: 0.85rem 2.2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--green-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    #sluzby { background: #fff; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* ── ABOUT ── */
+    #o-mne .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--green-light);
+      border-radius: 1.5rem;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── CONTACT ── */
+    #kontakt { background: var(--green-dark); color: #fff; }
+
+    #kontakt .section-label { color: rgba(255,255,255,0.5); }
+    #kontakt .section-title { color: #fff; }
+    #kontakt .section-lead  { color: rgba(255,255,255,0.65); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+
+    .contact-card .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card .value {
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .contact-card a.value:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a2e22;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 0.8rem;
+    }
+
+    footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      #o-mne .container { grid-template-columns: 1fr; }
+      .about-visual { aspect-ratio: 2 / 1; font-size: 4rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">MVDr. Tereza Jindrová</a>
+    <ul class="nav-links">
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#o-mne">O mně</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">Veterinář &amp; Veterinární chiropraktik</p>
+    <h1>MVDr. Tereza Jindrová</h1>
+    <p class="hero-sub">Komplexní veterinární péče a chiropraxe pro zdraví a pohodu vašich zvířat.</p>
+    <a href="#kontakt" class="btn">Objednat se</a>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="sluzby">
+    <div class="container">
+      <p class="section-label">Co nabízím</p>
+      <h2 class="section-title">Služby</h2>
+      <p class="section-lead">Poskytuju péči zaměřenou na celkové zdraví zvířete – od preventivní medicíny po specializovanou chiropraxe.</p>
+      <div class="services-grid">
+        <div class="card">
+          <div class="card-icon">🩺</div>
+          <h3>Veterinární péče</h3>
+          <p>Preventivní prohlídky, vakcinace, diagnostika a léčba onemocnění u malých i velkých zvířat.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐾</div>
+          <h3>Veterinární chiropraxe</h3>
+          <p>Manuální terapie páteře a kloubů pro zlepšení pohyblivosti, snížení bolesti a celkové vitality zvířete.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Funkční diagnostika</h3>
+          <p>Posouzení pohybového aparátu, odhalení kompenzačních vzorců a návrh individuálního léčebného plánu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="o-mne">
+    <div class="container">
+      <div class="about-visual">🐕</div>
+      <div class="about-text">
+        <p class="section-label">O mně</p>
+        <h2 class="section-title">Přístup s péčí a odborností</h2>
+        <p>Jsem absolventka veterinární medicíny a certifikovaná veterinární chiropraktička. Zvířata vnímám jako celek – jejich pohybový aparát, nervový systém i celkovou vitalitu jsou pro mě stejně důležité.</p>
+        <p>Chiropraxe mi umožňuje pomáhat zvířatům, kterým nestačí jen medikamentózní léčba. Pracuji s koňmi, psy, kočkami i dalšími zvířaty.</p>
+        <p>Ke každému pacientovi přistupuji individuálně, s respektem a trpělivostí.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontakt">
+    <div class="container">
+      <p class="section-label">Spojte se se mnou</p>
+      <h2 class="section-title">Kontakt</h2>
+      <p class="section-lead">Neváhejte mě kontaktovat pro objednání nebo dotazy ohledně péče o vaše zvíře.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Jméno</div>
+          <div class="value">MVDr. Tereza Jindrová</div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Telefon</div>
+          <a class="value" href="tel:+420737478708">+420 737 478 708</a>
+        </div>
+        <div class="contact-card">
+          <div class="label">IČO</div>
+          <div class="value">01058738</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 MVDr. Tereza Jindrová &mdash; IČO: 01058738</p>
+  </footer>
+
+</body>
+</html>
